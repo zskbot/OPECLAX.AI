@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const html = readFileSync("docs/index.html", "utf8");
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
 
 if (scripts.length !== 1) {
   throw new Error("Expected one inline script; found " + scripts.length);
@@ -23,7 +23,7 @@ for (const route of requiredRoutes) {
   }
 }
 
-if (/huynhthuong\\.xyz/i.test(html)) {
+if (/huynhthuong\.xyz/i.test(html)) {
   throw new Error("Unexpected huynhthuong.xyz reference in documentation");
 }
 
