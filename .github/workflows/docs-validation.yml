@@ -28,7 +28,7 @@ jobs:
           const fs = require('node:fs');
           const html = fs.readFileSync('docs/index.html', 'utf8');
           const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
-          if (scripts.length !== 1) throw new Error(\`Expected one inline script, got \${scripts.length}\`);
+          if (scripts.length !== 1) throw new Error('Expected one inline script, got ' + scripts.length);
           new Function(scripts[0][1]);
           for (const route of [
             'ops/deployments',
@@ -37,7 +37,7 @@ jobs:
             'integrations/github',
             'platform/plugins',
           ]) {
-            if (!html.includes(\`href="#/\${route}"\`)) throw new Error(\`Missing navigation route: \${route}\`);
+            if (!html.includes('href="#/' + route + '"')) throw new Error('Missing navigation route: ' + route);
           }
           if (/huynhthuong\.xyz/i.test(html)) throw new Error('Unexpected external redirect domain in docs');
           console.log('Docs JavaScript syntax and navigation: PASS');
