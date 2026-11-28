@@ -22,23 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate documentation JavaScript and navigation
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const html = fs.readFileSync('docs/index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
-          if (scripts.length !== 1) throw new Error('Expected one inline script, got ' + scripts.length);
-          new Function(scripts[0][1]);
-          for (const route of [
-            'ops/deployments',
-            'ops/domains',
-            'workspace/code',
-            'integrations/github',
-            'platform/plugins',
-          ]) {
-            if (!html.includes('href="#/' + route + '"')) throw new Error('Missing navigation route: ' + route);
-          }
-          if (/huynhthuong\.xyz/i.test(html)) throw new Error('Unexpected external redirect domain in docs');
-          console.log('Docs JavaScript syntax and navigation: PASS');
-          NODE
+      - name: Validate documentation
+        run: node docs/validate.mjs
