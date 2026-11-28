@@ -152,6 +152,26 @@ button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,.mobile-m
 @media(max-width:700px){.search-trigger{width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;margin-left:auto!important}.search-trigger .search-icon{width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px!important}}
 
 
+
+/* Icon-only search: keep the magnifying glass, remove the surrounding square button frame. */
+.search-trigger{
+  border:0!important;
+  outline:0;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.search-trigger:hover,
+.search-trigger:active{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.search-trigger:focus-visible{
+  outline:0!important;
+  box-shadow:none!important;
+}
+
 </style>
 </head>
 <body>
