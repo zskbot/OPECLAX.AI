@@ -116,11 +116,13 @@ button,.search-trigger,.copy,.mobile-menu,.page-nav a,.card{border-radius:0!impo
 button,.search-trigger,.copy,.mobile-menu{transition:border-color .16s ease,background-color .16s ease,color .16s ease}
 button:hover,.search-trigger:hover,.copy:hover,.mobile-menu:hover,.page-nav a:hover,.card:hover{border-color:rgba(255,255,255,.9)!important}
 button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,.mobile-menu:focus-visible,.page-nav a:focus-visible,.card:focus-visible{outline:1px solid #fff;outline-offset:2px}
-.search-trigger{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:38px;border:1px solid rgba(255,255,255,.82)!important;background:#111!important;color:#f5f5f5!important;gap:10px}
-.search-icon{position:relative!important;display:inline-block!important;visibility:visible!important;opacity:1!important;width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px!important;border:2px solid #fff!important;border-radius:50%!important;background:transparent!important;box-sizing:border-box!important;margin:0 3px 0 0!important}.search-icon:after{content:"";position:absolute;width:8px;height:2px;background:#fff;right:-6px;bottom:-3px;transform:rotate(45deg);transform-origin:center;border-radius:0}
+.search-trigger{display:flex!important;align-items:center!important;justify-content:center!important;min-width:38px;border:1px solid rgba(255,255,255,.82)!important;background:#111!important;color:#f5f5f5!important;gap:10px}
+.search-icon{position:relative!important;display:block!important;visibility:visible!important;opacity:1!important;width:24px!important;height:24px!important;min-width:24px!important;flex:0 0 24px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-sizing:border-box!important}
+.search-icon:before{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border:2px solid #fff;border-radius:50%;box-sizing:border-box}
+.search-icon:after{content:"";position:absolute;left:15px;top:15px;width:8px;height:2px;background:#fff;transform:rotate(45deg);transform-origin:left center;border-radius:0}
 .search-label{color:#d0d0d0}
 .search-trigger:hover{background:#191919!important;border-color:#fff!important}
-@media(max-width:700px){.search-trigger{width:40px;height:38px;min-width:40px;padding:0;justify-content:center}.search-icon{width:19px!important;height:19px!important;min-width:19px!important;flex-basis:19px!important}.search-label,.search-trigger .key{display:none}}
+@media(max-width:700px){.search-trigger{width:40px;height:38px;min-width:40px;padding:0;justify-content:center;gap:0}.search-icon{width:24px!important;height:24px!important;min-width:24px!important;flex-basis:24px!important}.search-label,.search-trigger .key{display:none}}
 
 </style>
 </head>
