@@ -136,6 +136,30 @@ button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,
 .page-nav a,.card{border-color:rgba(255,255,255,.2)}
 .pill{border-radius:0}
 
+
+/* Search affordance — high-contrast magnifier, visible on every viewport. */
+.search-trigger{
+  min-width:38px;
+  border:1px solid rgba(255,255,255,.62)!important;
+  background:#111!important;
+  color:#f5f5f5!important;
+  gap:10px;
+}
+.search-icon{
+  width:17px;height:17px;flex:0 0 17px;
+  display:block;overflow:visible;
+  fill:none;stroke:#fff;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.search-label{color:#c8c8c8}
+.search-trigger:hover{background:#191919!important;border-color:#fff!important}
+.search-trigger:focus-visible{outline:1px solid #fff;outline-offset:3px}
+@media(max-width:700px){
+  .search-trigger{width:40px;height:38px;min-width:40px;padding:0;justify-content:center}
+  .search-icon{width:19px;height:19px;flex-basis:19px}
+  .search-label,.search-trigger .key{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -143,7 +167,7 @@ button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,
 <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
 <a class="brand" href="#/start/getting-started"><img class="brand-logo" src="okk-mark.svg" alt="" width="30" height="30"> <span class="brand-name">OKK</span> <small>DOCUMENTATION</small></a>
 <nav class="toplinks"><a href="#/start/getting-started">DOCS</a><a href="#/api/overview">API REFERENCE</a><a href="https://github.com/zskbot/okk">GITHUB ↗</a></nav>
-<button class="search-trigger" id="searchBtn">⌕ <span>Search documentation...</span><span class="key">⌘ K</span></button>
+<button class="search-trigger" id="searchBtn" aria-label="Search documentation"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="search-label">Search documentation...</span><span class="key">⌘ K</span></button>
 </div></header>
 <div class="overlay" id="overlay"></div>
 <div class="search-modal" id="searchModal"><input class="search-input" id="searchInput" placeholder="Search docs, endpoints, guides..." autocomplete="off"><div class="results" id="results"><div class="result"><small>SEARCH</small>Type to search documentation</div></div></div>
