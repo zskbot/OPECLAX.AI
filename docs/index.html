@@ -109,6 +109,32 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-d
 /* Prevent accidental horizontal dragging while preserving vertical swipe scrolling. */
 body,.top,.shell,.main{touch-action:pan-y}
 
+
+/* Precision controls — hairline bright-white borders, square geometry. */
+button,.search-trigger,.copy,.mobile-menu,.page-nav a,.card{
+  border-radius:0!important;
+  border:1px solid rgba(245,245,245,.34);
+  box-shadow:none;
+}
+button,.search-trigger,.copy,.mobile-menu{
+  outline:none;
+  transition:border-color .16s ease,background-color .16s ease,color .16s ease;
+}
+button:hover,.search-trigger:hover,.copy:hover,.mobile-menu:hover,
+.page-nav a:hover,.card:hover{
+  border-color:rgba(255,255,255,.88)!important;
+}
+button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,
+.mobile-menu:focus-visible,.page-nav a:focus-visible,.card:focus-visible{
+  outline:1px solid rgba(255,255,255,.9);
+  outline-offset:2px;
+}
+.search-trigger{border-color:rgba(255,255,255,.38);background:#080808}
+.copy{border-color:rgba(255,255,255,.42);background:transparent}
+.mobile-menu{border-color:rgba(255,255,255,.42);background:transparent}
+.page-nav a,.card{border-color:rgba(255,255,255,.2)}
+.pill{border-radius:0}
+
 </style>
 </head>
 <body>
