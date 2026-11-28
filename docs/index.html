@@ -122,6 +122,27 @@ button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,.mobile-m
 .search-trigger:hover{background:#191919!important;border-color:#fff!important}
 @media(max-width:700px){.search-trigger{width:40px;height:38px;min-width:40px;padding:0;justify-content:center}.search-icon{width:19px!important;height:19px!important;min-width:19px!important;flex-basis:19px!important}.search-label,.search-trigger .key{display:none}}
 
+
+/* Search control alignment — reserve a stable right-hand slot in every header breakpoint. */
+.top-inner{display:flex!important;align-items:center!important;width:100%;min-width:0;gap:20px}
+.brand{flex:0 0 auto;min-width:0}
+.toplinks{flex:0 1 auto;margin-left:auto!important}
+.search-trigger{position:relative!important;flex:0 0 245px!important;width:245px!important;height:38px!important;margin:0 0 0 0!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important}
+.search-trigger .search-icon{position:relative!important;top:0!important;left:0!important;transform:none!important;align-self:center!important}
+@media(max-width:1050px){
+ .top-inner{gap:14px}
+ .toplinks{display:none!important}
+ .search-trigger{margin-left:auto!important;flex-basis:180px!important;width:180px!important}
+}
+@media(max-width:700px){
+ .top-inner{padding-left:14px!important;padding-right:14px!important;gap:12px!important}
+ .mobile-menu{flex:0 0 34px!important}
+ .brand{flex:0 1 auto!important;overflow:hidden}
+ .brand small{display:none!important}
+ .search-trigger{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;margin-left:auto!important;padding:0!important;justify-content:center!important}
+ .search-trigger .search-icon{width:19px!important;height:19px!important;min-width:19px!important;flex-basis:19px!important;margin:0!important}
+}
+
 </style>
 </head>
 <body>
