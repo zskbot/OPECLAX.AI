@@ -57,6 +57,10 @@ const normalize = (values: string[] = []) => values.map(value => value.toLowerCa
 
 export async function GET() {
   try {
+    // Enforce the existing ADMIN session before revealing configuration state or account inventory.
+    const session = await getSession();
+    if (!session || session.role !== "ADMIN") return apiError("Administrator access required for live Cloudflare inventory", 403);
+
     const { env } = getCloudflareContext();
     const bindings = env as unknown as { CLOUDFLARE_API_TOKEN?: string; CLOUDFLARE_ACCOUNT_ID?: string };
     const token = bindings.CLOUDFLARE_API_TOKEN;
@@ -69,10 +73,6 @@ export async function GET() {
         zones: [], workers: [], checkedAt: new Date().toISOString()
       }, { headers: { "Cache-Control": "no-store" } });
     }
-
-    // Account inventory remains private until the existing application admin session is available.
-    const session = await getSession();
-    if (!session || session.role !== "ADMIN") return apiError("Administrator access required for live Cloudflare inventory", 403);
 
     const [zones, workers] = await Promise.all([
       cfGet<Zone[]>(`/zones?account.id=${encodeURIComponent(accountId)}&per_page=50&order=name`, token),
